@@ -1,0 +1,20 @@
+[
+  {
+    "id": "payment-503-retry",
+    "query": "What should we do when payment requests receive HTTP 503?",
+    "expected_document": "payment_api_runbook.md",
+    "expected_terms": ["idempotent", "backoff", "gateway"]
+  },
+  {
+    "id": "payment-incident-report",
+    "query": "What facts and details belong in an incident report?",
+    "expected_document": "payment_api_runbook.md",
+    "expected_terms": ["observed facts", "hypotheses", "customer impact"]
+  },
+  {
+    "id": "payment-recovery-verification",
+    "query": "When can we say that an outage is resolved?",
+    "expected_document": "payment_api_runbook.md",
+    "expected_terms": ["health check", "successful request", "recovery"]
+  }
+]

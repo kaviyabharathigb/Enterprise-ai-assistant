@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+pydantic-settings
+psycopg[binary]
+google-genai
+sqlalchemy>=2.0,<3.0
+alembic>=1.13,<2.0
+chromadb>=1.0,<2.0
+pgvector>=0.4,<1.0
+tokenizers>=0.13.2,<1.0
+python-multipart>=0.0.20,<1.0
+pypdf>=5.0,<7.0
+fastmcp==4.2.10
+PyJWT>=2.10,<3.0

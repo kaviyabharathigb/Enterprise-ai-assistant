@@ -32,7 +32,7 @@ app = FastAPI(
 app.add_middleware(SecurityHeadersMiddleware, enable_hsts=settings.app_env.strip().lower() == "production")
 app.add_middleware(RequestRateLimitMiddleware, limit=120, window_seconds=60, login_limit=10)
 cors_origins_value = settings.cors_allowed_origins.strip()
-if not cors_origins_value and settings.app_env.strip().lower() == "production":
+if not cors_origins_value:
     cors_origins_value = (
         "https://enterprise-ai-assistant-e8b4f.web.app,"
         "https://enterprise-ai-assistant-e8b4f.firebaseapp.com"

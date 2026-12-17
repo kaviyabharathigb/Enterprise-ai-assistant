@@ -2,6 +2,8 @@
 
 KAIRA represents Kai (inspired by Kaviya) and Ra (radiance, intelligence, and innovation): intelligent technology that simplifies complex work. This operations assistant combines a FastAPI service, Gemini chat, PostgreSQL persistence, Chroma retrieval, a React dashboard, a real FastMCP server/client, incident investigation, and approval-gated support ticket creation. All included company records are synthetic.
 
+For a clear explanation of the project’s purpose, users, workflows, architecture, technologies, and demo limitations, see [PROJECT_OVERVIEW.md](PROJECT_OVERVIEW.md).
+
 ## Architecture
 
 ```mermaid

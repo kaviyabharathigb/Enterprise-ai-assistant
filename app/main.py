@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -30,6 +31,15 @@ app = FastAPI(
 )
 app.add_middleware(SecurityHeadersMiddleware, enable_hsts=settings.app_env.strip().lower() == "production")
 app.add_middleware(RequestRateLimitMiddleware, limit=120, window_seconds=60, login_limit=10)
+cors_origins = [origin.strip() for origin in settings.cors_allowed_origins.split(",") if origin.strip()]
+if cors_origins:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=cors_origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type"],
+    )
 app.include_router(health_router)
 app.include_router(auth_router)
 app.include_router(chat_router)

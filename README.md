@@ -86,7 +86,7 @@ erDiagram
 
 ## Local development
 
-For the prepared public Firebase Hosting + Cloud Run deployment, see [DEPLOYMENT_FIREBASE.md](DEPLOYMENT_FIREBASE.md).
+For a no-cost portfolio deployment, see [FREE_DEMO_DEPLOYMENT.md](FREE_DEMO_DEPLOYMENT.md).
 
 Use Python 3.11+, Node.js 22+, and PostgreSQL. Keep the existing private `.env` file; create it from `.env.example` only if it does not exist. Set `GEMINI_API_KEY` and `DATABASE_URL` privately, and URL-encode special characters in the database password embedded in the URL.
 

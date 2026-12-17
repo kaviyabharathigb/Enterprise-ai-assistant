@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: kaira-ai-assistant-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/v1/health/ready
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: AUTH_REQUIRED
+        value: "true"
+      - key: VECTOR_BACKEND
+        value: pgvector
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://enterprise-ai-assistant-e8b4f.web.app,https://enterprise-ai-assistant-e8b4f.firebaseapp.com
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false

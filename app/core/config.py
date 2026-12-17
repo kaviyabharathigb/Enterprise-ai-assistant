@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
     database_url: SecretStr | None = Field(default=None, repr=False)
     vector_backend: str = "chroma"
+    cors_allowed_origins: str = ""
     auth_required: bool = False
     jwt_secret_key: SecretStr | None = Field(default=None, repr=False)
     access_token_expire_minutes: int = Field(default=60, ge=15, le=1440)
